@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Hafsat 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #ffe6ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+}
+
+.hidden { display: none; }
+
+.envelope {
+  width: 320px;
+  height: 220px;
+  background: #ff6f91;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heart {
+  width: 40px;
+  height: 40px;
+  background: red;
+  position: relative;
+  transform: rotate(-45deg);
+  animation: beat 1s infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 40px;
+  height: 40px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -20px; left: 0; }
+.heart::after { left: 20px; top: 0; }
+
+@keyframes beat {
+  0%,100% { transform: scale(1) rotate(-45deg); }
+  50% { transform: scale(1.2) rotate(-45deg); }
+}
+
+.letter {
+  width: 85%;
+  height: 85%;
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.poem {
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #444;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+#nextBtn, #yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #ccc;
+}
+
+.center {
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope" class="envelope">
+  <div class="heart"></div>
+</div>
+
+<div id="poemScene" class="letter hidden">
+  <div id="poemText" class="poem"></div>
+  <div class="center">
+    <button id="nextBtn" class="hidden">Next 💌</button>
+  </div>
+</div>
+
+<div id="valScene" class="letter hidden center">
+  <div class="heart" style="margin:10px auto;"></div>
+  <h2>Would you be my Val? 💘</h2>
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 🙃</button>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const poemScene = document.getElementById("poemScene");
+const poemText = document.getElementById("poemText");
+const nextBtn = document.getElementById("nextBtn");
+const valScene = document.getElementById("valScene");
+
+const poem = `im not writing this to pressure you or rush things,
+but if im being honest with you, Hafsat,
+when i saw you that night it felt so unreal.
+i was so stunned i started asking myself
+whether i was hallucinating.
+
+after all these days there you were,
+the girl i was searching for.
+all i could do was sit and admire.
+
+your skin glows in a way that feels warm and gentle,
+like it carries its own light
+and makes you effortlessly beautiful.
+and your eyes (OMG),
+they feel like a story i want to keep reading
+no matter how long it takes.
+
+the way you think (GADDAMN)
+made me believe beauty with brains exist.
+i actually experienced it face to face.
+
+ive got this feeling…
+dont really know what it is,
+but if it is love then Hafsat,
+i need a lot of it.
+
+i know what i want and i dont take this lightly.
+i want someone i respect,
+someone i can laugh with,
+build with and support.
+
+that person is you.
+if youre open to it,
+id love to make this official.`;
+
+let i = 0;
+
+envelope.onclick = () => {
+  envelope.classList.add("hidden");
+  poemScene.classList.remove("hidden");
+  typePoem();
+};
+
+function typePoem() {
+  if (i < poem.length) {
+    poemText.textContent += poem.charAt(i);
+    i++;
+    setTimeout(typePoem, 35);
+  } else {
+    nextBtn.classList.remove("hidden");
+  }
+}
+
+nextBtn.onclick = () => {
+  poemScene.classList.add("hidden");
+  valScene.classList.remove("hidden");
+};
+
+let scale = 1;
+document.getElementById("noBtn").onclick = () => {
+  scale += 0.25;
+  document.getElementById("yesBtn").style.transform = `scale(${scale})`;
+};
+
+document.getElementById("yesBtn").onclick = () => {
+  document.body.innerHTML =
+    "<h1 style='color:#ff4d6d;text-align:center;'>She said YES 😭💘</h1>";
+};
+</script>
+
+</body>
+</html>
